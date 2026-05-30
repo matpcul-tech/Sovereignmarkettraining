@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sovereign Markets — User Guide</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      background: #050605;
+      color: #e8e0d0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 1px solid rgba(212,160,23,0.18);
+      padding: 24px 32px 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .header-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #d4a017;
+      letter-spacing: 0.04em;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: #666;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: monospace;
+    }
+
+    /* Layout */
+    .body {
+      display: flex;
+      flex: 1;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(212,160,23,0.12);
+      padding: 24px 0;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 20px;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      color: #777;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13px;
+      font-family: monospace;
+      letter-spacing: 0.04em;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { color: #c8c0b0; background: rgba(212,160,23,0.05); }
+    .nav-btn.active {
+      color: #d4a017;
+      background: rgba(212,160,23,0.07);
+      border-left: 2px solid #d4a017;
+    }
+    .nav-icon { font-size: 10px; }
+
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 36px 48px;
+      max-width: 720px;
+    }
+    .content-label {
+      font-size: 11px;
+      color: #d4a017;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: monospace;
+      margin-bottom: 12px;
+    }
+    .content-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #f0e8d8;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .content-body {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #b8b0a0;
+      margin-bottom: 24px;
+      white-space: pre-line;
+    }
+    .list-label {
+      font-size: 11px;
+      color: #d4a017;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: monospace;
+      margin-bottom: 14px;
+    }
+    ol, ul {
+      padding-left: 20px;
+      margin-bottom: 24px;
+    }
+    li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #c8c0b0;
+      margin-bottom: 8px;
+    }
+    .note-box {
+      background: rgba(212,160,23,0.06);
+      border: 1px solid rgba(212,160,23,0.18);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-top: 8px;
+    }
+    .note-label {
+      font-size: 11px;
+      color: #d4a017;
+      font-family: monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .note-text {
+      font-size: 13px;
+      color: #a8a098;
+      line-height: 1.65;
+    }
+
+    /* Section panels */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(212,160,23,0.12);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-left { font-size: 11px; color: #444; font-family: monospace; }
+    .footer-right { font-size: 11px; color: rgba(212,160,23,0.5); font-family: monospace; }
+
+    @media (max-width: 640px) {
+      .body { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(212,160,23,0.12); padding: 12px 0; display: flex; flex-wrap: wrap; }
+      .nav-btn { width: auto; padding: 8px 14px; border-left: none; border-bottom: 2px solid transparent; font-size: 11px; }
+      .nav-btn.active { border-left: none; border-bottom: 2px solid #d4a017; }
+      .content { padding: 24px 20px; }
+      .header { padding: 18px 20px 14px; }
+      .footer { flex-direction: column; gap: 6px; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">SOVEREIGN MARKETS</div>
+  <div class="header-sub">User Guide</div>
+</div>
+
+<div class="body">
+  <nav class="sidebar">
+    <button class="nav-btn active" onclick="show('overview', this)"><span class="nav-icon">◈</span> Overview</button>
+    <button class="nav-btn" onclick="show('login', this)"><span class="nav-icon">⬡</span> Logging In</button>
+    <button class="nav-btn" onclick="show('chart', this)"><span class="nav-icon">◉</span> Chart</button>
+    <button class="nav-btn" onclick="show('signal', this)"><span class="nav-icon">◈</span> Sovereign Signal</button>
+    <button class="nav-btn" onclick="show('scanner', this)"><span class="nav-icon">⬡</span> Scanner</button>
+    <button class="nav-btn" onclick="show('watchlist', this)"><span class="nav-icon">◉</span> Watchlist</button>
+    <button class="nav-btn" onclick="show('journal', this)"><span class="nav-icon">◈</span> Trade Journal</button>
+    <button class="nav-btn" onclick="show('crypto', this)"><span class="nav-icon">⬡</span> Crypto</button>
+    <button class="nav-btn" onclick="show('limits', this)"><span class="nav-icon">◉</span> API Limits</button>
+  </nav>
+
+  <main class="content">
+
+    <div id="overview" class="section active">
+      <div class="content-label">◈ Overview</div>
+      <h1 class="content-title">What Is Sovereign Markets?</h1>
+      <p class="content-body">Sovereign Markets is your personal AI-powered trading intelligence platform built under Sovereign Shield Technologies. It combines a Bloomberg Terminal aesthetic with real market data and an AI signal layer called Sovereign Signal.
+
+Think of it as a command center for active trading research -- not a broker, not a robo-advisor, but a professional-grade tool that puts live data, chart analysis, and AI interpretation in one place.</p>
+      <div class="list-label">What It Covers</div>
+      <ul>
+        <li>Real-time stock quotes and candlestick charts via Finnhub</li>
+        <li>Pre-market gapper scanner powered by Alpha Vantage</li>
+        <li>AI chart interpretation from Sovereign Signal (Claude)</li>
+        <li>Personal watchlist and trade journal stored in Supabase</li>
+        <li>Crypto-capable -- point it at BTC, ETH, any Binance symbol</li>
+      </ul>
+    </div>
+
+    <div id="login" class="section">
+      <div class="content-label">⬡ Logging In</div>
+      <h1 class="content-title">Getting Access</h1>
+      <p class="content-body">Sovereign Markets uses magic link authentication via Supabase. No password to remember.</p>
+      <div class="list-label">Steps</div>
+      <ol>
+        <li>Navigate to the app URL</li>
+        <li>Enter your email address on the login screen</li>
+        <li>Click "Send Magic Link"</li>
+        <li>Check your email and click the link -- it logs you in automatically</li>
+        <li>Your session stays active until you sign out</li>
+      </ol>
+      <div class="note-box">
+        <span class="note-label">Note</span>
+        <p class="note-text">If you see an "expired magic link" error, just request a new one. Links expire after 24 hours.</p>
+      </div>
+    </div>
+
+    <div id="chart" class="section">
+      <div class="content-label">◉ Chart</div>
+      <h1 class="content-title">The Main Chart</h1>
+      <p class="content-body">The chart is your primary workspace. It pulls live OHLCV candlestick data from Finnhub and renders it in the Sovereign Shield dark theme.</p>
+      <div class="list-label">Steps</div>
+      <ol>
+        <li>Type a ticker symbol in the search bar (e.g., AAPL, TSLA, SPY)</li>
+        <li>Hit Enter or click the search icon to load the chart</li>
+        <li>Use the timeframe buttons (1D, 5D, 1M, 3M, 1Y) to adjust the view</li>
+        <li>Toggle indicators using the toolbar -- SMA, EMA, Volume, RSI, MACD are available</li>
+        <li>Hover over any candle to see exact OHLCV values in the tooltip</li>
+      </ol>
+      <div class="note-box">
+        <span class="note-label">Note</span>
+        <p class="note-text">Finnhub free tier supports real-time quotes during market hours. After hours you will see the last closing price.</p>
+      </div>
+    </div>
+
+    <div id="signal" class="section">
+      <div class="content-label">◈ Sovereign Signal</div>
+      <h1 class="content-title">AI Chart Analysis</h1>
+      <p class="content-body">Sovereign Signal is the AI layer built on Claude. After you load a chart, it reads the price action and gives you a structured interpretation.</p>
+      <div class="list-label">What It Covers</div>
+      <ul>
+        <li>Trend direction -- uptrend, downtrend, or consolidation</li>
+        <li>Key support and resistance levels identified from recent price structure</li>
+        <li>Volume read -- is volume confirming or diverging from price?</li>
+        <li>Signal bias -- bullish, bearish, or neutral, with reasoning</li>
+        <li>What to watch -- specific conditions that would change the read</li>
+      </ul>
+      <div class="note-box">
+        <span class="note-label">Note</span>
+        <p class="note-text">Sovereign Signal gives chart interpretation, not trading advice. You make the call. This distinction is intentional and important.</p>
+      </div>
+    </div>
+
+    <div id="scanner" class="section">
+      <div class="content-label">⬡ Scanner</div>
+      <h1 class="content-title">Pre-Market Gapper Scanner</h1>
+      <p class="content-body">The scanner runs every morning before market open and identifies stocks that gapped up or down significantly overnight. It is powered by Alpha Vantage.</p>
+      <div class="list-label">Steps</div>
+      <ol>
+        <li>Click the "Scanner" tab in the top navigation</li>
+        <li>The Gappers tab loads automatically with pre-market movers</li>
+        <li>Filter by gap percentage using the slider (default shows 5%+)</li>
+        <li>Click any ticker in the scanner list to load it in the main chart instantly</li>
+        <li>The News tab shows market-moving headlines from Finnhub for context</li>
+      </ol>
+      <div class="note-box">
+        <span class="note-label">Note</span>
+        <p class="note-text">Alpha Vantage free tier allows 25 requests per day. If the scanner shows a data unavailable state, the daily limit was hit. The main chart and Sovereign Signal keep working regardless.</p>
+      </div>
+    </div>
+
+    <div id="watchlist" class="section">
+      <div class="content-label">◉ Watchlist</div>
+      <h1 class="content-title">Your Watchlist</h1>
+      <p class="content-body">The watchlist is your personal ticker list, stored in your Supabase account so it persists across sessions.</p>
+      <div class="list-label">Steps</div>
+      <ol>
+        <li>Load any ticker in the main chart</li>
+        <li>Click the bookmark icon or the "Add to Watchlist" button</li>
+        <li>Access your list anytime from the Watchlist panel on the right sidebar</li>
+        <li>Click any ticker in your watchlist to load it in the chart</li>
+        <li>Remove tickers by hovering and clicking the X icon</li>
+      </ol>
+    </div>
+
+    <div id="journal" class="section">
+      <div class="content-label">◈ Trade Journal</div>
+      <h1 class="content-title">Trade Journal</h1>
+      <p class="content-body">Log your trades and notes directly in the app. The journal is private to your account and stored securely in Supabase.</p>
+      <div class="list-label">Steps</div>
+      <ol>
+        <li>Navigate to the "Journal" tab</li>
+        <li>Click "New Entry" to log a trade or observation</li>
+        <li>Fill in ticker, direction (long/short), entry/exit prices, and notes</li>
+        <li>Save the entry -- it timestamps automatically</li>
+        <li>Filter past entries by ticker or date range using the search bar</li>
+      </ol>
+      <div class="note-box">
+        <span class="note-label">Note</span>
+        <p class="note-text">The journal is a research and reflection tool. It does not connect to any brokerage or execute trades.</p>
+      </div>
+    </div>
+
+    <div id="crypto" class="section">
+      <div class="content-label">⬡ Crypto</div>
+      <h1 class="content-title">Using Crypto Symbols</h1>
+      <p class="content-body">Sovereign Markets can pull crypto data using the Binance public API. No extra API key required.</p>
+      <div class="list-label">What It Covers</div>
+      <ul>
+        <li>Use Binance symbol format: BTCUSDT, ETHUSDT, SOLUSDT</li>
+        <li>Type the symbol in the chart search bar exactly as shown</li>
+        <li>Candlestick data and timeframes work the same as stocks</li>
+        <li>Sovereign Signal reads crypto charts the same way it reads equity charts</li>
+        <li>The scanner is equity-only -- crypto symbols do not appear there</li>
+      </ul>
+    </div>
+
+    <div id="limits" class="section">
+      <div class="content-label">◉ API Limits</div>
+      <h1 class="content-title">Free Tier Limits to Know</h1>
+      <p class="content-body">The app runs on free API tiers during development. Here is what that means in practice.</p>
+      <div class="list-label">What It Covers</div>
+      <ul>
+        <li>Finnhub: Real-time quotes and candles -- generous free tier, the main chart almost never hits limits during normal use</li>
+        <li>Alpha Vantage: 25 requests per day -- the scanner may degrade late in the day if used heavily</li>
+        <li>Binance: Public endpoints, no key required, no meaningful limit</li>
+        <li>Claude (Sovereign Signal): Each signal call uses tokens, so avoid rapid repeated requests on the same chart</li>
+        <li>Supabase: Free tier supports up to 500MB storage and 50,000 monthly active users -- more than enough for personal use</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-left">Sovereign Shield Technologies LLC · Ada, Oklahoma · Founded April 20, 2026</span>
+  <span class="footer-right">sovereignshieldtechnologies.com</span>
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
